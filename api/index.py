@@ -8,6 +8,7 @@ from typing import Literal
 from starlette.concurrency import run_in_threadpool
 from api.storage import AttendanceStore, ConcurrentUpdate, DATABASE_NAME
 from api.sso import resolve_session, install_sso, platform_request
+from api.pii_mask import mask_data
 from api.attendance import taiwan_now, record_view, apply_action, apply_backfill, checkin_window
 from api.courses import course_fields
 from api.record_import import RecordImport, import_records
@@ -32,6 +33,10 @@ app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="stat
 # 跨版本相容模板渲染函式 (同時相容新舊版 Starlette / FastAPI，徹底解決 500 Internal Server Error)
 def render_template(template_name: str, context: dict, request: Request, status_code: int = 200):
     ctx = dict(context) if context else {}
+    admin = getattr(request.state, "sso_admin", None)
+    if admin and admin.get("platform_role") == "viewer":
+        # 系統檢視員：學員姓名、信箱、手機一律遮罩（自己的登入資訊除外）
+        ctx = {key: (value if key in ("current_admin", "admins") else mask_data(value)) for key, value in ctx.items()}
     ctx["request"] = request
     try:
         # 新版 Starlette (0.28.0+)
