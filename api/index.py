@@ -202,8 +202,10 @@ def get_current_student(request: Request):
 def get_current_admin(request: Request):
     admin = getattr(request.state, "sso_admin", None)
     # 系統檢視員只能檢視：任何新增、修改、刪除請求一律拒絕。
-    if admin and admin.get("platform_role") == "viewer" and request.method not in ("GET", "HEAD", "OPTIONS"):
-        raise HTTPException(403, "系統檢視員僅能檢視資料，無法新增、修改、刪除或編輯")
+    if admin and admin.get("platform_role") == "viewer" and (
+            request.method not in ("GET", "HEAD", "OPTIONS")
+            or re.search(r"export|sample", request.url.path, re.IGNORECASE)):
+        raise HTTPException(403, "系統檢視員僅能檢視資料，無法新增、修改、刪除、編輯或匯出")
     return admin
 
 # ==========================================
