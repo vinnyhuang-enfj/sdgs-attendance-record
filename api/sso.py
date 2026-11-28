@@ -94,7 +94,7 @@ def resolve_session(request, data, secret):
     request.state.platform_roster = context["students"] if needs_roster else None
     if profile["account_type"] == "student":
         request.state.sso_student = link_student(data, profile)
-    if profile["account_type"] == "staff" and profile["role"] in ("admin", "teacher"):
+    if profile["account_type"] == "staff" and profile["role"] in ("admin", "teacher", "viewer"):
         request.state.sso_admin = {**profile, "role": "admin", "platform_role": profile["role"], "status": "active"}
         if needs_roster:
             for student in context["students"]:
