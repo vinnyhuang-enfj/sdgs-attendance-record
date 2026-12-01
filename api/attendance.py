@@ -92,6 +92,8 @@ def apply_action(data, student, course_id, action, now, reason=""):
     elif action == "leave":
         if not isinstance(reason, str) or not reason.strip():
             raise HTTPException(422, "請填寫請假原因！")
+        if len(reason.strip()) > 500:
+            raise HTTPException(422, "請假原因請在 500 字以內")
         record = {"status": "ON_LEAVE", "reason": reason.strip(), "leave_at": timestamp, "updated_at": timestamp}
     else:
         if not record_view(course, previous, now)["makeup_available"]:

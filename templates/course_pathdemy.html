@@ -370,7 +370,7 @@
             <td class="py-3.5 px-4 text-center">
               <button 
                 type="button" 
-                onclick="promptDeleteRecord('${rec.id}', '${escapeHtml(rec.student_name)}')"
+                onclick="promptDeleteRecord(${escapeHtml(JSON.stringify(String(rec.id)))}, ${escapeHtml(JSON.stringify(String(rec.student_name || '')))})"
                 class="inline-flex items-center gap-1 px-3 py-1.5 bg-red-50 hover:bg-red-100 active:bg-red-200 text-red-600 rounded-lg text-xs font-semibold border border-red-200 transition-all shadow-2xs cursor-pointer"
                 title="刪除此筆補課紀錄"
               >
