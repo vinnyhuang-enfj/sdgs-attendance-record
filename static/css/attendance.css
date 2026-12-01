@@ -40,7 +40,7 @@ body.attendance-platform { display: block; padding: 0; background: var(--ds-bg);
 .course-dashboard .course-stat[data-course-stat="leave"] .stat-icon { background: #fff5e5; }
 .course-dashboard .course-stat[data-course-stat="makeup"] .stat-icon { background: #f5edff; }
 .course-dashboard .course-stat[data-course-stat="absent"] .stat-icon { background: #fff0f2; }
-.course-dashboard .stat-label { font-size: 14px; font-weight: 600; }
+.course-dashboard .stat-label { font-size: 14px; font-weight: 700; }
 .course-dashboard .stat-total { display: flex; align-items: baseline; gap: 10px; }
 .course-dashboard .stat-total > span { color: var(--ds-muted); font-size: 13px; }
 .course-dashboard .course-list-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--ds-border); }
@@ -57,7 +57,7 @@ body.attendance-platform { display: block; padding: 0; background: var(--ds-bg);
 .course-dashboard .course-status > div { flex-direction: column; align-items: flex-start; gap: 4px; }
 .course-dashboard .course-status time { font-size: 13px; color: var(--ds-muted); }
 .course-dashboard .course-record-actions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; grid-column: 1 / -1; }
-.course-dashboard .course-record-actions button { min-height: 44px; min-width: 0; border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 600; }
+.course-dashboard .course-record-actions button { min-height: 44px; min-width: 0; border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 700; }
 .course-dashboard .course-record-actions button:not(:disabled) { background: var(--ds-green-ink); color: white; }
 .course-dashboard .course-record-actions button:not(:disabled):hover { background: var(--accent-hover); }
 .course-dashboard .course-record-actions button[onclick^="openLeaveModal"] { background: #fff5e5; color: var(--course-leave); border: 1px solid #f0d4a3; }
